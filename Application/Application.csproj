@@ -1,0 +1,25 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Folder Include="ObjectName%28Rooms%29\Commands\" />
+    <Folder Include="ObjectName%28Rooms%29\Dtos\" />
+    <Folder Include="ObjectName%28Rooms%29\Services\" />
+    <Folder Include="ObjectName%28Rooms%29\Validators\" />
+    <Folder Include="ObjectName%28Rooms%29\Queries\" />
+    <Folder Include="Rooms\Commands\UpdateRoom\" />
+    <Folder Include="Rooms\Queries\GetRoom\" />
+    <Folder Include="Rooms\Queries\GetRoomList\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Domain\Domain.csproj" />
+    <ProjectReference Include="..\Shared\Shared.csproj" />
+  </ItemGroup>
+
+</Project>
