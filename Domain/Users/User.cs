@@ -1,11 +1,13 @@
+using Domain.Base;
+
 namespace Domain.Users
 {
-    public class User
+    public class User : BaseEntity
     {
-        public string Id { get; set; } = null!;
-        public string FullName { get; set; } = null!;
-        public string Email { get; set; } = null!;
-
-        public string PasswordHash { get; set; } = null!;
+        public Guid UserId { get; set; }
+        public required string Username { get; set; }
+        public string? Email { get; set; }
+        public required string PasswordHash { get; set; }
+        public string? Status { get; set; }
     }
 }

@@ -25,9 +25,7 @@ namespace Infrastructure
                     databaseOptions!.DefaultConnection);
             });
 
-            services.AddScoped<
-                IUserPermissionService,
-                UserPermissionService>();
+            services.AddScoped<IUserPermissionService, UserPermissionService>();
 
             return services;
         }

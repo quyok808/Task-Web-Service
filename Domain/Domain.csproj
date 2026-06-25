@@ -7,10 +7,12 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Folder Include="Buildings\" />
-    <Folder Include="Tenants\" />
-    <Folder Include="ObjectName%28Rooms%29\Events\" />
-    <Folder Include="ObjectName%28Rooms%29\ValueObjects\" />
+    <Compile Remove="Buildings\**" />
+    <Compile Remove="Tenants\**" />
+    <EmbeddedResource Remove="Buildings\**" />
+    <EmbeddedResource Remove="Tenants\**" />
+    <None Remove="Buildings\**" />
+    <None Remove="Tenants\**" />
   </ItemGroup>
 
   <ItemGroup>
