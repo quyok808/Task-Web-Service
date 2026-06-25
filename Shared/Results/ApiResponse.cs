@@ -1,15 +1,41 @@
-﻿namespace Shared.Results
+using static Shared.Constants.AppConstants;
+
+namespace Shared.Results
 {
-	public class ApiResponse<T>
-	{
-		public bool Success { get; set; }
+    public class Error
+    {
+        public string? Field { get; set; }
+        public string? ErrorCode { get; set; }
+        public string? ErrorMessage { get; set; }
+    }
 
-		public string Message { get; set; } = string.Empty;
+    public class ApiResponse<T>
+    {
+        public T? Data { get; set; }
+        public List<Error> Errors { get; set; } = [];
+        public StatusCode StatusCode { get; set; }
 
-		public T? Data { get; set; }
+        public ApiResponse()
+        {
+        }
 
-		public List<string>? Errors { get; set; }
+        public ApiResponse(T data)
+        {
+            StatusCode = StatusCode.OK;
+            Data = data;
+        }
 
-		public int StatusCode { get; set; }
-	}
+        public ApiResponse(StatusCode statusCode, List<Error> errors)
+        {
+            StatusCode = statusCode;
+            Errors = errors;
+        }
+
+        public ApiResponse(StatusCode statusCode, List<Error> errors, T data)
+        {
+            StatusCode = statusCode;
+            Errors = errors;
+            Data = data;
+        }
+    }
 }

@@ -1,7 +1,11 @@
+using Application.Auth.Services;
 using Application.Authorization;
+using Domain.Auth;
 using Infrastructure.Authorization;
+using Infrastructure.Commands;
 using Infrastructure.Options;
 using Infrastructure.Persistence;
+using Infrastructure.Persistence.Repositories.Auth;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -26,6 +30,9 @@ namespace Infrastructure
             });
 
             services.AddScoped<IUserPermissionService, UserPermissionService>();
+            services.AddScoped<IAuthService, AuthService>();
+
+            services.AddScoped<IAuthRepository, AuthRepository>();
 
             return services;
         }

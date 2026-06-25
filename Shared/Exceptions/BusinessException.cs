@@ -1,13 +1,15 @@
-﻿namespace Shared.Exceptions
-{
-	public class BusinessException : Exception
-	{
-		public int StatusCode { get; }
+using StatusCode = Shared.Constants.AppConstants.StatusCode;
 
-		public BusinessException(string message, int statusCode = 400)
-			: base(message)
-		{
-			StatusCode = statusCode;
-		}
-	}
+namespace Shared.Exceptions
+{
+    public class BusinessException : Exception
+    {
+        public StatusCode StatusCode { get; }
+
+        public BusinessException(string message, StatusCode statusCode = StatusCode.BadRequest)
+            : base(message)
+        {
+            StatusCode = statusCode;
+        }
+    }
 }
